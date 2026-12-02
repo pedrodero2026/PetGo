@@ -4,6 +4,8 @@ import MapView, { Marker } from 'react-native-maps';
 import { colors } from '@/theme';
 import type { Store } from '@/types/models';
 import type { LatLng } from '@/utils/geo';
+import { hasNativeMaps } from '@/utils/maps';
+import { StoresMapSimple } from './StoresMapSimple';
 
 export interface StoresMapProps {
   stores: Store[];
@@ -11,8 +13,9 @@ export interface StoresMapProps {
   onSelect: (store: Store) => void;
 }
 
-/** Mapa das lojas (Android/iOS). Na web é usado StoresMap.web.tsx. */
+/** Mapa das lojas (Android/iOS). Na web, ou sem chave do Google Maps no Android, usa o desenho simplificado. */
 export function StoresMap({ stores, center, onSelect }: StoresMapProps) {
+  if (!hasNativeMaps) return <StoresMapSimple stores={stores} center={center} onSelect={onSelect} />;
   return (
     <MapView
       style={StyleSheet.absoluteFill}

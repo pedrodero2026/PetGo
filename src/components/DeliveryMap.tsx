@@ -3,6 +3,8 @@ import MapView, { Marker, Polyline } from 'react-native-maps';
 
 import { colors } from '@/theme';
 import type { LatLng } from '@/utils/geo';
+import { hasNativeMaps } from '@/utils/maps';
+import { DeliveryMapSimple } from './DeliveryMapSimple';
 
 export interface DeliveryMapProps {
   store: LatLng;
@@ -13,8 +15,9 @@ export interface DeliveryMapProps {
 
 const toCoord = (p: LatLng) => ({ latitude: p.lat, longitude: p.lng });
 
-/** Mapa da entrega: loja, cliente, rota e entregador (Android/iOS). */
+/** Mapa da entrega: loja, cliente, rota e entregador (Android/iOS; sem chave do Google Maps no Android, o desenho). */
 export function DeliveryMap({ store, customer, courier, style }: DeliveryMapProps) {
+  if (!hasNativeMaps) return <DeliveryMapSimple store={store} customer={customer} courier={courier} style={style} />;
   const points = [store, customer, ...(courier ? [courier] : [])];
   const lats = points.map((p) => p.lat);
   const lngs = points.map((p) => p.lng);
