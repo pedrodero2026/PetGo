@@ -11,6 +11,19 @@ Um único app com três perfis:
 | **Loja** | Gerencia produtos, aceita pedidos, conversa com clientes, cria cupons |
 | **Entregador** | Aceita entregas, segue a rota e compartilha a localização em tempo real |
 
+## Versão web (online)
+
+🌐 **https://pedrodero2026.github.io/PetGo/**
+
+Abre no navegador do celular ou do computador, sem instalar nada. Cada visitante começa com
+os dados de demonstração (contas abaixo) e o que ele faz fica salvo só no navegador dele.
+No navegador o mapa aparece como desenho simplificado e não há notificações; no app Android/iOS
+esses recursos são completos.
+
+A publicação é automática: a cada push no `main`, a GitHub Action
+[`publicar-web.yml`](.github/workflows/publicar-web.yml) verifica o código, gera a versão web e
+publica no GitHub Pages (leva ~3 min). Acompanhe em **Actions** no GitHub.
+
 ## Telas
 
 <p>

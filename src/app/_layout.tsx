@@ -3,6 +3,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 
+import { WebFrame } from '@/components/WebFrame';
 import { useAuth } from '@/store/auth';
 import { colors } from '@/theme';
 
@@ -23,9 +24,9 @@ export default function RootLayout() {
   if (initializing) return null;
 
   return (
-    <>
+    <WebFrame>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
-    </>
+    </WebFrame>
   );
 }
