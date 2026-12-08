@@ -8,11 +8,13 @@
 
 | Nome | Matrícula | Papel no projeto |
 |---|---|---|
-| _(preencher)_ | _(preencher)_ | _(preencher)_ |
-| _(preencher)_ | _(preencher)_ | _(preencher)_ |
-| _(preencher)_ | _(preencher)_ | _(preencher)_ |
+| Pedro de Mello Camargo | _(preencher)_ | _(preencher)_ |
+| Flavio de Lima e Silva Neto | _(preencher)_ | _(preencher)_ |
+| Diego Oliveira Peixoto | _(preencher)_ | _(preencher)_ |
 
-Disciplina: Engenharia de Software Móvel, PUC Minas, 2º semestre de 2026.
+Professor: Will Ricardo dos Santos Machado.
+
+Disciplina: Engenharia de Software Móvel, Ciência da Computação, PUC Minas Poços de Caldas, 2º semestre de 2026.
 
 ## Contexto e problema
 

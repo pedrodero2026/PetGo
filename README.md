@@ -1,30 +1,62 @@
-# 🐾 PetGo
+# PetGo: delivery de ração e produtos pet
 
-Aplicativo de delivery de ração e produtos para animais domésticos, no estilo iFood.
-Projeto da disciplina de Engenharia Móvel.
+`PPC-CC: PUC Poços de Caldas - Ciência da Computação`
 
-Um único app com três perfis:
+`Disciplina: Engenharia de Software Móvel`
+
+`2026 - Semestre 2`
+
+## Integrantes
+
+- Pedro de Mello Camargo (pedrodero2026 - E-mail GitHub)
+- Flavio de Lima e Silva Neto (Usuário GitHub - E-mail GitHub)
+- Diego Oliveira Peixoto (Usuário GitHub - E-mail GitHub)
+
+## Professor
+
+- [Will Ricardo dos Santos Machado](https://pucminas.instructure.com/courses/288258/users/29928)
+
+*Os conteúdos a serem entregues são alinhados conforme solicitado pelo(a) professor(a) da disciplina.*
+
+# Documentação
+
+[Documentação](docs/README.md)
+
+- [Visão geral](docs/01-visao-geral.md): problema, objetivos, motivação, público-alvo, potencial de negócio e monetização
+- [Requisitos](docs/02-requisitos.md): requisitos funcionais, não funcionais e regras de negócio
+- [Histórias de usuário](docs/03-historias-de-usuario.md)
+- [Arquitetura](docs/04-arquitetura.md): tecnologias, camadas, navegação, fluxo do pedido e modelo de dados
+- [Testes](docs/05-testes.md)
+- [Manual de instalação e uso](docs/06-manual-de-instalacao.md)
+- [Telas do app](docs/telas/README.md): capturas das 54 telas
+- [Documentação completa em PDF](docs/Documentacao-PetGo.pdf)
+
+# Apresentação
+
+[Apresentação](docs/Roteiro-de-apresentacao-PetGo.pdf)
+
+- Vídeo de apresentação: [link do vídeo]
+- [Roteiro da apresentação e perguntas técnicas (PDF)](docs/Roteiro-de-apresentacao-PetGo.pdf)
+
+# Código
+
+[Código Fonte](src/)
+
+- Aplicativo em **React Native** com **Expo SDK 58**, **TypeScript** e **Expo Router**
+- Telas em [`src/app/`](src/app/), serviços em [`src/services/`](src/services/), modelos em [`src/types/models.ts`](src/types/models.ts)
+
+---
+
+## Sobre o projeto
+
+O PetGo é um aplicativo de delivery de ração e produtos para animais domésticos, no estilo iFood.
+Um único app atende três perfis:
 
 | Perfil | O que faz |
 |---|---|
-| **Cliente (tutor)** | Cadastra pets, encontra pet shops, compra, acompanha a entrega, assina recompra automática |
-| **Loja** | Gerencia produtos, aceita pedidos, conversa com clientes, cria cupons |
-| **Entregador** | Aceita entregas, segue a rota e compartilha a localização em tempo real |
-
-## Versão web (online)
-
-🌐 **https://pedrodero2026.github.io/PetGo/**
-
-Abre no navegador do celular ou do computador, sem instalar nada. Cada visitante começa com
-os dados de demonstração (contas abaixo) e o que ele faz fica salvo só no navegador dele.
-No navegador o mapa aparece como desenho simplificado e não há notificações; no app Android/iOS
-esses recursos são completos.
-
-A publicação é automática: a cada push no `main`, a GitHub Action
-[`publicar-web.yml`](.github/workflows/publicar-web.yml) verifica o código, gera a versão web e
-publica no GitHub Pages (leva ~3 min). Acompanhe em **Actions** no GitHub.
-
-## Telas
+| **Cliente (tutor)** | Cadastra os pets, encontra pet shops no mapa, compra, acompanha a entrega em tempo real, assina recompra automática |
+| **Loja** | Recebe e gerencia pedidos em tempo real, cadastra produtos e estoque, conversa com clientes, cria cupons |
+| **Entregador** | Aceita entregas, segue a rota e confirma a entrega com um código |
 
 <p>
   <img src="docs/telas/2-cliente/01-inicio.png" width="200">
@@ -33,31 +65,23 @@ publica no GitHub Pages (leva ~3 min). Acompanhe em **Actions** no GitHub.
   <img src="docs/telas/2-cliente/24-pedido-a-caminho-mapa.png" width="200">
 </p>
 
-Todas as telas (54), separadas por perfil, estão em **[docs/telas](docs/telas/README.md)**.
+## Como usar
 
-## Tecnologias
+**APK (Android):** baixe o `PetGo.apk` na página de [Releases](https://github.com/pedrodero2026/PetGo/releases)
+e instale no celular. Passo a passo no [manual de instalação](docs/06-manual-de-instalacao.md).
 
-- [Expo](https://expo.dev) SDK 58 + React Native + TypeScript
-- Expo Router (navegação por arquivos em `src/app/`)
-- Zustand (estado global, sacola persistida)
-- AsyncStorage (dados fictícios locais por enquanto)
-- react-native-maps (mapas), expo-location (GPS do entregador), expo-image-picker (fotos) e expo-notifications (lembretes)
-- Firebase (Auth, Firestore, Storage, Cloud Messaging), a ser conectado
+**No navegador, sem instalar:** https://pedrodero2026.github.io/PetGo/
 
-## Como rodar
-
-Pré-requisitos: Node.js 20+ e o app **Expo Go** no celular.
+**Pelo código-fonte** (Node.js 20+ e o app Expo Go no celular):
 
 ```bash
 npm install
 npx expo start
 ```
 
-Leia o QR code com o Expo Go (Android) ou com a câmera (iOS). Para abrir no navegador: `npx expo start --web`.
-
 ### Contas de demonstração
 
-Senha de todas: `123456`. Na tela de login há atalhos para preenchê-las.
+Senha de todas: `123456`. A tela de login tem atalhos que preenchem as contas.
 
 | Perfil | E-mail |
 |---|---|
@@ -65,120 +89,36 @@ Senha de todas: `123456`. Na tela de login há atalhos para preenchê-las.
 | Loja | loja@petgo.com |
 | Entregador | entregador@petgo.com |
 
-### Verificações antes de subir código
+Cupons de exemplo: `PETGO10`, `FRETEGRATIS` e `AMIGO15`.
+
+## Estrutura do repositório
+
+```
+docs/                    # Documentação, telas, PDFs e material da loja de apps
+public/                  # Página da política de privacidade (publicada com a versão web)
+assets/                  # Ícone e tela de abertura do app
+src/
+├── app/                 # Telas (Expo Router): (auth), cliente, loja, entregador
+├── components/          # Componentes reutilizáveis
+├── data/                # Dados de demonstração (lojas, produtos, contas, cupons)
+├── hooks/               # Pedidos em tempo real, rastreio, lembretes de ração
+├── services/            # Contratos (types.ts), escolha da implementação (index.ts) e mock/
+├── store/               # Estado global (Zustand): login, sacola, favoritos
+├── theme/               # Cores, espaçamentos e fontes
+├── types/models.ts      # Modelos de dados
+└── utils/               # Regras puras: consumo de ração, cupons, distância, filtros
+```
+
+As telas nunca acessam o banco diretamente: chamam os serviços de `src/services/`. Hoje eles usam
+dados locais (AsyncStorage). Para ligar o Firebase basta criar `services/firebase/` com as mesmas
+interfaces e trocar uma linha em `services/index.ts`, sem mexer nas telas.
+
+## Verificações
 
 ```bash
 npx tsc --noEmit
 npx eslint .
 ```
 
-## Estrutura
-
-```
-docs/telas/              # Capturas de todas as telas, por perfil
-src/
-├── app/                 # Telas (cada arquivo é uma rota do Expo Router)
-│   ├── (auth)/          # Boas-vindas, login, cadastro
-│   ├── cliente/         # (tabs): início, buscar, pedidos, perfil + loja, produto, sacola,
-│   │                    #   checkout, pedido, pets, endereços, chat, assinaturas, favoritos...
-│   ├── loja/            # (tabs): pedidos, produtos, mensagens, minha loja, perfil
-│   │                    #   + detalhe do pedido, produto, chat, cupons, avaliações
-│   └── entregador/      # (tabs): entregas, ganhos, perfil + tela da entrega
-├── components/          # Componentes reutilizáveis (ui/ = botões, campos, chips, estrelas...)
-├── data/                # Dados fictícios: seed.ts, catalog.ts (lojas/produtos), demo.ts
-├── hooks/               # useAsync, pedidos em tempo real, rastreio, lembretes de ração...
-├── services/            # Acesso a dados
-│   ├── types.ts         # Contratos de todos os serviços
-│   ├── mock/            # Implementação local com AsyncStorage (atual)
-│   └── index.ts         # Escolhe a implementação (mock → firebase)
-├── store/               # Estado global (Zustand): login, sacola, favoritos
-├── theme/               # Cores, espaçamentos e fontes do PetGo
-├── types/models.ts      # Modelos: User, Pet, Store, Product, Order, Coupon, Chat...
-└── utils/               # Formatação, filtros, distância, consumo de ração, notificações
-```
-
-### Por que a camada `services/`?
-
-As telas nunca acessam o banco diretamente: chamam os serviços (`authService`, `catalogService`,
-`orderService`, `deliveryService`, `chatService`...). Hoje eles leem e gravam dados fictícios no aparelho.
-Para conectar o Firebase basta criar `services/firebase/` com as mesmas interfaces e trocar
-uma linha em `services/index.ts`, sem mexer nas telas.
-
-Espécies também são dados (`data/seed.ts`), não código: para incluir pássaros, peixes etc.
-basta cadastrar uma nova espécie.
-
-## Dados fictícios
-
-- 5 pet shops em São Paulo (um deles fechado, para testar esse estado) e 80 produtos em 5 categorias.
-- Marcas fictícias (NutriDog, FelinoPlus, VitaCão...).
-- A cliente demo já tem 2 pets (Thor, cachorro; Mia, gata), 1 endereço e 1 pedido entregue há 30 dias
-  (a ração do Thor), que alimenta o lembrete de ração e pode ser avaliado.
-- Cupons de exemplo: `PETGO10` (10% acima de R$ 50), `FRETEGRATIS` (acima de R$ 80) e
-  `AMIGO15` (R$ 15 off no Pet Shop Amigo Fiel, acima de R$ 100).
-- Tudo fica salvo no aparelho. Para voltar ao estado inicial, limpe os dados do app (ou, na web, o armazenamento do site).
-
-### Testando cliente e loja juntos
-
-Como os dados ficam no próprio aparelho, dá para simular os dois lados:
-faça um pedido com `cliente@petgo.com`, saia, entre com `loja@petgo.com`
-(dona do *Pet Shop Amigo Fiel*) e aceite/prepare o pedido. Ao voltar para a
-conta do cliente, o status estará atualizado. Com o Firebase, isso passa a
-funcionar entre aparelhos diferentes, em tempo real.
-
-Para a entrega, entre com `entregador@petgo.com` depois que a loja marcar o pedido
-como **pronto**: aceite, toque em **Retirei o pedido** e o entregador começa a andar
-no mapa. O cliente vê o mapa e o **código de entrega** (4 dígitos) na tela do pedido;
-o entregador digita esse código para concluir.
-
-O rastreio tem dois modos, escolhidos na tela da entrega:
-- **Simulado** (padrão, ideal para apresentar): o entregador vai da loja ao cliente em ~90 s.
-- **GPS do celular**: envia a localização real do aparelho a cada poucos segundos.
-
-Uma loja nova cadastrada pelo app começa fechada e sem endereço; ela só aparece
-para os clientes depois que o dono preenche o endereço em **Minha loja**.
-
-### Lembrete de ração
-
-O app estima quanto cada pet come por dia (energia de repouso `70 × peso^0,75` kcal ×
-fator da fase da vida, ÷ 3,6 kcal/g de ração seca) e, a partir do último pacote
-(comprado no app ou informado no cadastro do pet), calcula quando a ração acaba.
-A tela inicial mostra o aviso quando faltam 10 dias ou menos, e uma notificação local
-é agendada para 3 dias antes. É uma estimativa, não orientação veterinária.
-Veja `src/utils/food.ts`.
-
-### Assinaturas
-
-Na página de uma ração, **Assine e receba sempre** cria uma recompra automática com o
-intervalo sugerido pelo consumo do pet. Hoje os pedidos vencidos são gerados quando o
-cliente abre o app; com o Firebase isso vira uma Cloud Function diária.
-
-### Recomendações
-
-O produto "serve" para um pet quando bate a espécie, o porte e a fase da vida
-(filhote < 1 ano; sênior a partir de 7 anos para cães e 10 para gatos). Veja `src/utils/pets.ts`.
-
-## APK (Android)
-
-📲 **[Baixar o PetGo.apk](https://github.com/pedrodero2026/PetGo/releases/latest)** na página de Releases.
-Instruções de instalação em [docs/06-manual-de-instalacao.md](docs/06-manual-de-instalacao.md).
-
-- O APK é gerado na nuvem pelo EAS Build (`eas.json`, perfil `preview`).
-- Sem chave própria do Google Maps, o APK mostra o mapa simplificado desenhado pelo app. Para o
-  mapa real, adicione a chave em `app.json` (`android.config.googleMaps.apiKey`) e gere de novo.
-  No Expo Go o mapa real já funciona.
-
-## Documentação
-
-Visão geral (objetivos, público-alvo, monetização), requisitos, histórias de usuário, arquitetura,
-testes e manual: **[docs/](docs/README.md)**. Tudo reunido também em
-[docs/Documentacao-PetGo.pdf](docs/Documentacao-PetGo.pdf).
-
-## Roadmap
-
-- [x] **Fase 1: Base.** Tema visual, navegação por perfil, cadastro, login e logout (mock)
-- [x] **Fase 2: Compra (cliente).** Pets, endereços, home com recomendações, lojas e mapa, busca e filtros, produto, sacola, checkout, acompanhamento e histórico de pedidos
-- [x] **Fase 3: Loja.** Pedidos em tempo real (aceitar, recusar com motivo, separar, pronto), cadastro de produtos com foto e estoque, dados da loja e abrir/fechar
-- [x] **Fase 4: Entregador.** Entregas disponíveis em tempo real, aceitar, retirar, rota no mapa, localização ao vivo (simulada ou GPS), código de entrega e ganhos
-- [x] **Fase 5: Extras.** Chat cliente ⇄ loja, avaliações com resposta da loja, cupons, favoritos, assinaturas de recompra, lembrete de ração com notificação local
-- [x] **Fase 6: Entrega.** Documentação, versão web e APK via EAS Build
-- [ ] **Próxima etapa:** Firebase (login, Firestore em tempo real entre aparelhos, fotos e push)
+A cada push no `main`, a GitHub Action [`publicar-web.yml`](.github/workflows/publicar-web.yml)
+verifica o código e publica a versão web no GitHub Pages.
