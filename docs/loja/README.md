@@ -8,6 +8,7 @@
 | Classificação etária | Livre |
 | Preço | Gratuito, sem anúncios, sem compras no app |
 | Política de privacidade | https://pedrodero2026.github.io/PetGo/privacidade.html |
+| E-mail de suporte | petgo.app.suporte@gmail.com |
 | Site do app | https://pedrodero2026.github.io/PetGo/ |
 | Código-fonte | https://github.com/pedrodero2026/PetGo |
 | Ícone | [`icone-512.png`](icone-512.png) (512 × 512) |
