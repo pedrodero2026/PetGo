@@ -157,11 +157,21 @@ cliente abre o app; com o Firebase isso vira uma Cloud Function diária.
 O produto "serve" para um pet quando bate a espécie, o porte e a fase da vida
 (filhote < 1 ano; sênior a partir de 7 anos para cães e 10 para gatos). Veja `src/utils/pets.ts`.
 
-## Observações para o APK
+## APK (Android)
 
-- O mapa no Android usa Google Maps: para o APK final é preciso uma chave da API do Google Maps
-  em `app.json` (`android.config.googleMaps.apiKey`). No Expo Go funciona sem chave.
-- Na versão web o mapa é substituído por um desenho simplificado (`StoresMap.web.tsx`).
+📲 **[Baixar o PetGo.apk](https://github.com/pedrodero2026/PetGo/releases/latest)** na página de Releases.
+Instruções de instalação em [docs/06-manual-de-instalacao.md](docs/06-manual-de-instalacao.md).
+
+- O APK é gerado na nuvem pelo EAS Build (`eas.json`, perfil `preview`).
+- Sem chave própria do Google Maps, o APK mostra o mapa simplificado desenhado pelo app. Para o
+  mapa real, adicione a chave em `app.json` (`android.config.googleMaps.apiKey`) e gere de novo.
+  No Expo Go o mapa real já funciona.
+
+## Documentação
+
+Visão geral (objetivos, público-alvo, monetização), requisitos, histórias de usuário, arquitetura,
+testes e manual: **[docs/](docs/README.md)**. Tudo reunido também em
+[docs/Documentacao-PetGo.pdf](docs/Documentacao-PetGo.pdf).
 
 ## Roadmap
 
@@ -170,4 +180,5 @@ O produto "serve" para um pet quando bate a espécie, o porte e a fase da vida
 - [x] **Fase 3: Loja.** Pedidos em tempo real (aceitar, recusar com motivo, separar, pronto), cadastro de produtos com foto e estoque, dados da loja e abrir/fechar
 - [x] **Fase 4: Entregador.** Entregas disponíveis em tempo real, aceitar, retirar, rota no mapa, localização ao vivo (simulada ou GPS), código de entrega e ganhos
 - [x] **Fase 5: Extras.** Chat cliente ⇄ loja, avaliações com resposta da loja, cupons, favoritos, assinaturas de recompra, lembrete de ração com notificação local
-- [ ] **Fase 6: Entrega.** Firebase, dados de exemplo e APK via EAS Build
+- [x] **Fase 6: Entrega.** Documentação, versão web e APK via EAS Build
+- [ ] **Próxima etapa:** Firebase (login, Firestore em tempo real entre aparelhos, fotos e push)
