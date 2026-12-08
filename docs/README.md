@@ -11,3 +11,4 @@
 | – | [Telas](telas/README.md) | Capturas das 54 telas, separadas por perfil |
 | – | [Documentacao-PetGo.pdf](Documentacao-PetGo.pdf) | Os documentos 1 a 6 reunidos num PDF |
 | – | [Roteiro-de-apresentacao-PetGo.pdf](Roteiro-de-apresentacao-PetGo.pdf) | Roteiro da apresentação e perguntas técnicas |
+| – | [Material para as lojas](loja/README.md) | Textos, ícone, imagem de destaque, capturas e respostas dos questionários |
