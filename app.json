@@ -8,11 +8,11 @@
     "scheme": "petgo",
     "userInterfaceStyle": "light",
     "ios": {
-      "bundleIdentifier": "com.petgo.app",
+      "bundleIdentifier": "com.pedrodero.petgo",
       "icon": "./assets/images/icon.png"
     },
     "android": {
-      "package": "com.petgo.app",
+      "package": "com.pedrodero.petgo",
       "adaptiveIcon": {
         "backgroundColor": "#FF7A00",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
